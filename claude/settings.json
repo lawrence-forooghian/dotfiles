@@ -1,13 +1,6 @@
 {
   "permissions": {
-    "defaultMode": "auto"
-  },
-  "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": true
-  },
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
+    "defaultMode": "manual"
   },
   "autoMemoryEnabled": false,
   "editorMode": "vim",
