@@ -71,4 +71,8 @@ export PATH="${HOME}/dotfiles/bin:$PATH"
 export TMUXINATOR_CONFIG="${DOTFILES_DIR}/tmuxinator"
 source "${DOTFILES_DIR}/vendor/tmuxinator.zsh"
 
+for f in "${DOTFILES_DIR}"/zsh/projects/**/*(.N); do
+  source "$f"
+done
+
 [ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env" # ghcup-env
