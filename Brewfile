@@ -150,4 +150,7 @@ if env.work?
 
   # Used by HMPPS TypeScript precommit hooks
   brew "gitleaks"
+
+  # In the home list but want to currently explicitly allow it for work
+  cask "spotify"
 end
