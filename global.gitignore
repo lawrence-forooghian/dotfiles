@@ -15,3 +15,6 @@
 
 # Local Claude settings (e.g. allowed commands) for a repo or a sub-project
 **/.claude/settings.local.json
+
+# Personal notes etc that I want to be able to keep in my checkout of a repo
+.lawrence-only/

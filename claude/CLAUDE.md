@@ -27,3 +27,7 @@
 ## Branch naming
 
 - If creating a branch name that describes a very generic action e.g. `fix-npm-audit`, and there is no additional context that provides a unique identifier (e.g. an issue identifier), then prepend the date, e.g. `2026-05-20-fix-npm-audit`.
+
+## Writing notes
+
+- If asked to write personal notes (e.g. learning notes for understanding a codebase) that are not intended to be checked in to the repo, write them to a `.lawrence-only/claude` directory in a place that seems appropriate (usually the repo root).
