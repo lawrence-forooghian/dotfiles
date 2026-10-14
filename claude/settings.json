@@ -1,6 +1,11 @@
 {
   "permissions": {
-    "defaultMode": "manual"
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(rm -r -f:*)",
+      "Bash(rm -fr:*)"
+    ],
+    "defaultMode": "default"
   },
   "autoMemoryEnabled": false,
   "editorMode": "vim",
