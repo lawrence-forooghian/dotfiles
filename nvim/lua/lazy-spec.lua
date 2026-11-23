@@ -195,6 +195,18 @@ return {
     -- Kotlin
     { 'udalov/kotlin-vim' },
 
+    -- Markdown
+    -- Live preview in the browser. The build step downloads a prebuilt binary, so Node doesn't need to be installed. (The README's suggested `vim.fn['mkdp#util#install']()` fails because the plugin's autoload functions aren't available yet when lazy runs the build.)
+    {
+      'iamcco/markdown-preview.nvim',
+      cmd = { 'MarkdownPreview', 'MarkdownPreviewStop', 'MarkdownPreviewToggle' },
+      ft = 'markdown',
+      build = 'cd app && ./install.sh',
+      keys = {
+        { '<leader>mp', '<cmd>MarkdownPreviewToggle<cr>', ft = 'markdown', desc = 'Toggle Markdown preview' },
+      },
+    },
+
     -- Textile
     { 'timcharper/textile.vim' },
 
