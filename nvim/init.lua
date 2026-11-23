@@ -78,19 +78,33 @@ vim.opt.foldenable = false
 -- .vimrc; upon removing it I wished I hadn't
 vim.opt.backspace = { "indent", "eol", "start" }
 
--- Don't look at .editorconfig files; the one in Ably spec repo is removing the default commit message textwidth of 72, and I don't know how to fix it (maybe I can be more nuanced than just turning it off, but this'll do for now). Quite a few of our Ably repos have the following in .editorconfig, which is messing up Git commit textwidth:
+-- Quite a few of our Ably repos have the following in .editorconfig, which was messing up Git commit textwidth (the default of 72 set by the gitcommit ftplugin got overwritten with 0):
 --
 -- ```
 -- [*]
 -- max_line_length = off
 -- ```
 --
--- I wonder whether this should be changed?
+-- Both Neovim's built-in editorconfig support and the Sleuth plugin (which infers indentation settings, and also reads .editorconfig) apply max_line_length blindly, after the ftplugin has run. So we tell each of them to leave Git commit messages alone.
 --
--- I've also had to turn off the Sleuth plugin (which infers indentation settings) because that was also reading .editorconfig. Let's see if I miss it. It doesn't seem to let you just turn off the .editorconfig part.
---
--- Handy hint for debugging this that I saw on the Internet: `:verbose set tw?` tells you what was the last script that set this option.
-vim.g.editorconfig = false
+-- Handy hint for debugging this: `:verbose set tw?` tells you what was the last script that set this option.
+
+-- Built-in editorconfig: replace its max_line_length handler with one that skips gitcommit buffers.
+local editorconfig_properties = require('editorconfig').properties
+local default_max_line_length = editorconfig_properties.max_line_length
+editorconfig_properties.max_line_length = function(bufnr, val, opts)
+  if vim.bo[bufnr].filetype == 'gitcommit' then
+    return
+  end
+  return default_max_line_length(bufnr, val, opts)
+end
+
+-- Sleuth: g:sleuth_gitcommit_heuristics doesn't help, since that only disables the indentation-guessing and not the .editorconfig reading. Instead, use the ExcludeBufferFromDiscovery hook (also consulted by projectionist, hence the check on the second argument), which makes Sleuth treat the buffer as having no path and so not look for .editorconfig.
+vim.cmd([[
+function! ExcludeBufferFromDiscovery(path, plugin) abort
+  return a:plugin ==# 'sleuth' && fnamemodify(a:path, ':t') =~# '\v^(COMMIT_EDITMSG|MERGE_MSG|TAG_EDITMSG|EDIT_DESCRIPTION)$'
+endfunction
+]])
 
 -- Shorter updatetime (default 4000ms) makes CursorHold fire quickly; this was
 -- in my old coc config.
