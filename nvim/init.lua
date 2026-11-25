@@ -129,6 +129,11 @@ vim.keymap.set("", "<Leader>cx", function ()
     vim.cmd.close()
 end)
 
+-- Since tmux 3.7 / fzf 0.74, the fzf Vim plugin defaults to opening fzf in a
+-- tmux floating pane when running inside tmux, which shows up blank for me.
+-- Stick with the Neovim floating window that it used to use.
+vim.g.fzf_layout = { window = { width = 0.9, height = 0.6 } }
+
 -- Use git ls-files. Of the list of commands that fzf.vim provides, I think
 -- this gives what I want — allows me to access important hidden files e.g.
 -- .github/workflows (which :Files doesn’t), whilst excluding .gitignore stuff
