@@ -1,0 +1,24 @@
+name: community-payback
+root: ~/code/dxw/hmpps-community-payback
+
+windows:
+  - ui-editor:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-ui
+      panes:
+        - vim
+  - ui-console:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-ui
+
+  - sui-editor:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-supervisors-ui
+      panes:
+        - vim
+  - sui-console:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-supervisors-ui
+
+  - api-editor:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-api
+      panes:
+        - vim
+  - api-console:
+      root: ~/code/dxw/hmpps-community-payback/hmpps-community-payback-api
