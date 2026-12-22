@@ -17,7 +17,7 @@
     - So a commit where you wrote the code but I wrote the message verbatim gets only `Co-Authored-By`; a commit with a message you drafted gets both.
     - When rewriting history, never remove either trailer from a commit that has it. If you change a commit's diff or message, add whichever trailers now apply. The exception is purely mechanical message edits, such as remapping SHA cross-references after a rebase, which don't count as rewording.
 - I frequently use GitHub's native stacked PRs functionality (the `gh stack` CLI extension; load the `gh-stack` skill before using it). When opening a PR for a branch that builds on another of my unmerged branches, add it to that branch's stack. Whenever I speak about an existing "stack" or to "add it to the stack" then check whether there is already an existing native GitHub stack.
-- PR descriptions, and any text you post to GitHub under my account (PR or issue comments, review comments, replies to review threads, review summaries), end with "🤖 Generated with [Claude Code](https://claude.com/claude-code)", unless the text is something I wrote verbatim.
+- PR descriptions, and any text you post to GitHub under my account (PR or issue comments, review comments, replies to review threads, review summaries), end with "🤖 Generated with [<tool>](<tool URL>)" (e.g. "🤖 Generated with [Claude Code](https://claude.com/claude-code)"), naming whichever tool you are, unless the text is something I wrote verbatim.
 
 ### Commit message style
 
@@ -61,7 +61,7 @@ Here are some examples of commit messages I wrote:
 
 ## Attribution of work done
 
-- Do not write "I did" or words to that effect when you mean to say that _you_ (Claude) did something. This particularly applies to any sort of non-trivial research or thinking work. For example, when bringing a PR up to date after a rebase, do not say "To find those, I looked at everything that changed on main since d616cf5 in docs/authentication and docs/user"; say "To find those, Claude looked at everything that changed on main since d616cf5 in docs/authentication and docs/user".
+- Do not write "I did" or words to that effect when you mean to say that _you_ (the agent) did something. This particularly applies to any sort of non-trivial research or thinking work. For example, when bringing a PR up to date after a rebase, do not say "To find those, I looked at everything that changed on main since d616cf5 in docs/authentication and docs/user"; say "To find those, Claude looked at everything that changed on main since d616cf5 in docs/authentication and docs/user" (using whatever your name is, e.g. "Copilot").
 
 ## Language
 
@@ -80,10 +80,10 @@ These apply to when I ask you to write documents that may be consumed by other p
     - This does _not_, however, mean that you should make the writing excessively informal; being a bit conversational is fine but not to the point that it becomes deceptive.
     - Don't simply replace bold with italics; for example, by default you have a tendency to write lead-in points in bold. Don't just rewrite them in italics. One easy option is to use nested list items instead (i.e. the lead-in would be the main bullet point and then you put stuff underneath it).
 
-## Claude features
+## Agent features
 
-- Do not use the auto-memory feature.
-- Once you've written a plan in plan mode, DO NOT update the plan in response to my feedback until I explicitly tell you to update the plan; that is, until I explicitly say "now update the plan". Even if I give you an explicit instruction that describes a change to make to the plan, DO NOT interpret that as an instruction to update the plan immediately; rather, just remember the changes that I'm asking you to make, and only apply them to the plan file once I explicitly tell you to update the plan file. I prefer to ensure that I fully understand the changes that you're proposing to the plan before you make them, and I don't like constantly having to read through a brand new plan file to figure out what you changed. For example, if you've proposed a Git alias named `gst` and I say "Let's call it `gstsh` instead", I have not explicitly told you to update the plan and so you MUST NOT update it yet.
+- Do not use any auto-memory feature.
+- Once you've written a plan in plan mode (or any equivalent planning feature), DO NOT update the plan in response to my feedback until I explicitly tell you to update the plan; that is, until I explicitly say "now update the plan". Even if I give you an explicit instruction that describes a change to make to the plan, DO NOT interpret that as an instruction to update the plan immediately; rather, just remember the changes that I'm asking you to make, and only apply them to the plan file once I explicitly tell you to update the plan file. I prefer to ensure that I fully understand the changes that you're proposing to the plan before you make them, and I don't like constantly having to read through a brand new plan file to figure out what you changed. For example, if you've proposed a Git alias named `gst` and I say "Let's call it `gstsh` instead", I have not explicitly told you to update the plan and so you MUST NOT update it yet.
 
 ## Branch naming
 
@@ -91,7 +91,7 @@ These apply to when I ask you to write documents that may be consumed by other p
 
 ## Writing notes
 
-- Any file written for me to read, annotate or keep (personal notes such as learning notes for understanding a codebase, review checklists, things to comment on inline, etc.) that isn't intended to be checked in goes in a `.lawrence-only/claude` directory in a place that seems appropriate (usually the repo root). This applies even when I call it a "temp file" or "scratch file", and takes precedence over any default scratchpad or temp directory. The scratchpad is only for files that I won't look at myself.
+- Any file written for me to read, annotate or keep (personal notes such as learning notes for understanding a codebase, review checklists, things to comment on inline, etc.) that isn't intended to be checked in goes in a `.lawrence-only/agents` directory in a place that seems appropriate (usually the repo root). This applies even when I call it a "temp file" or "scratch file", and takes precedence over any default scratchpad or temp directory. The scratchpad is only for files that I won't look at myself.
 
 ## Referring to people
 

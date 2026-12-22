@@ -115,16 +115,26 @@ install_config_files() {
 
 	cd ~
 
-#	if [[ -e .claude ]]; then
-#		log "~/.claude already exists."
-#	else
-#		log "Creating ~/.claude."
-#		mkdir .claude
-#	fi
-#
+	# Each agent looks for global instructions in its own location, so link
+	# agents/AGENTS.md into each of them.
+	for link in .claude/CLAUDE.md .copilot/copilot-instructions.md .codex/AGENTS.md; do
+		dir=$(dirname $link)
+		if [[ ! -e $dir ]]; then
+			log "Creating ~/$dir."
+			mkdir $dir
+		fi
+
+		if [[ -e $link ]]; then
+			log "~/$link already exists."
+		else
+			log "Creating symlink ~/$link."
+			ln -s ../dotfiles/agents/AGENTS.md $link
+		fi
+	done
+
 #	cd .claude
 #
-#	for i in CLAUDE.md settings.json; do
+#	for i in settings.json; do
 #		if [[ -e $i ]]; then
 #			log "~/.claude/$i already exists."
 #		else
